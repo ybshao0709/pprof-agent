@@ -2,13 +2,17 @@
 
 A provider-profiling agent for analysts working inside the CMS Databricks workspace. It runs in the
 analyst's own notebook session on their classic cluster, as the analyst: it reads Unity Catalog tables in
-place, calls a Databricks-hosted model endpoint, and computes with pprof through a harness that only lets
+place, calls a Databricks-hosted model endpoint, and computes with pprof (R) through a harness that only lets
 the model call verified tools.
 
 ## Layout
 
 ```
 notebooks/   Databricks notebooks (source format), synced to the workspace through a Git folder
+  ui_test_inline_chat.py   UI test N1: chat box inside the notebook (passed 2026-11-27)
+  ui_test_proxy_page.py    UI test N2b: full chat page served from the analyst's cluster
+  engine_check.py          pprof installed on the cluster, driven from Python through Rscript
+r_tools/     R scripts the harness runs through Rscript (JSON in, JSON out, no row-level data out)
 ```
 
 ## Rules for this repository
