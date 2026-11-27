@@ -1,0 +1,17 @@
+# Never commit data or outputs
+*.csv
+*.parquet
+*.rds
+*.RData
+*.rda
+*.xlsx
+*.html
+outputs/
+traces/
+
+# Python and editor noise
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+.DS_Store
