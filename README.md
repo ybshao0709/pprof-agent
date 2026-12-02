@@ -14,6 +14,7 @@ notebooks/   Databricks notebooks (source format), synced to the workspace throu
   engine_check.py          pprof installed on the cluster, driven from Python through Rscript
   mount_access_check.py    control for app_mount_probe: the same mount checks, run as you on your cluster
   serverless_gpu_check.py  can Serverless GPU read the DBFS mounts; GPU, R, internet, preinstalled packages
+  playground_tool_probe.py registers a test function to see where Playground tools run (DBFS, pprof_py deps, internet)
 app_mount_probe/   Databricks App that checks whether an App can read the DBFS mounts (as its own identity)
 r_tools/     R scripts the harness runs through Rscript (JSON in, JSON out, no row-level data out)
 ```
