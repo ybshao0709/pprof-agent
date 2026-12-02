@@ -13,6 +13,7 @@ notebooks/   Databricks notebooks (source format), synced to the workspace throu
   ui_test_proxy_page.py    UI test N2b: full chat page served from the analyst's cluster
   engine_check.py          pprof installed on the cluster, driven from Python through Rscript
   mount_access_check.py    control for app_mount_probe: the same mount checks, run as you on your cluster
+  serverless_gpu_check.py  can Serverless GPU read the DBFS mounts; GPU, R, internet, preinstalled packages
 app_mount_probe/   Databricks App that checks whether an App can read the DBFS mounts (as its own identity)
 r_tools/     R scripts the harness runs through Rscript (JSON in, JSON out, no row-level data out)
 ```
