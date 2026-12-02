@@ -43,8 +43,13 @@ def fuse_checks():
             out[f"list /dbfs{p}"] = short(e)
     if READ_FILE:
         try:
-            with open("/dbfs" + READ_FILE, "rb") as f:
-                out[f"read 4 bytes /dbfs{READ_FILE}"] = f"parquet magic matches: {f.read(4) == b'PAR1'}"
+            target = "/dbfs" + READ_FILE
+            if os.path.isdir(target):  # Spark writes a parquet "file" as a folder of part files
+                parts = sorted(n for n in os.listdir(target) if n.endswith(".parquet"))
+                target = os.path.join(target, parts[0])
+            with open(target, "rb") as f:
+                out[f"read 4 bytes /dbfs{READ_FILE}"] = (
+                    f"{os.path.basename(target)}: parquet magic matches: {f.read(4) == b'PAR1'}")
         except Exception as e:
             out[f"read 4 bytes /dbfs{READ_FILE}"] = short(e)
     try:

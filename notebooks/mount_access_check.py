@@ -45,8 +45,11 @@ for p in MOUNT_DIRS:
     except Exception as e:
         a[f"list /dbfs{p}"] = short(e)
 try:
-    with open("/dbfs" + READ_FILE, "rb") as f:
-        a[f"read 4 bytes /dbfs{READ_FILE}"] = f"parquet magic matches: {f.read(4) == b'PAR1'}"
+    target = "/dbfs" + READ_FILE
+    if os.path.isdir(target):  # Spark writes a parquet "file" as a folder of part files
+        target = os.path.join(target, sorted(n for n in os.listdir(target) if n.endswith(".parquet"))[0])
+    with open(target, "rb") as f:
+        a[f"read 4 bytes /dbfs{READ_FILE}"] = f"{os.path.basename(target)}: parquet magic matches: {f.read(4) == b'PAR1'}"
 except Exception as e:
     a[f"read 4 bytes /dbfs{READ_FILE}"] = short(e)
 show("A /dbfs on this cluster", a)
