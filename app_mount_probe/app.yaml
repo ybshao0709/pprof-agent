@@ -1,0 +1,6 @@
+command: ["python", "app.py"]
+env:
+  - name: MOUNT_DIRS
+    value: "/mnt/measures,/mnt/oversight,/mnt/measures/Archive/DATA/QDFC/202410_release/SRR,/mnt/oversight/DATA/FACREP_py/FY2027/AOH"
+  - name: READ_FILE
+    value: "/mnt/oversight/DATA/FACREP_py/FY2027/AOH/aoh_y1_limit.parquet"
